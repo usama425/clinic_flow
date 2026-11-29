@@ -32,7 +32,7 @@ clinic_flow.show_patient_history = function (patient) {
 			${section(
 				__("Past Consultations"),
 				h.encounters.map(
-					(e) => `<tr><td><a href="/desk/patient-encounter/${e.name}">${e.name}</a></td>
+					(e) => `<tr><td><a href="/app/patient-encounter/${e.name}">${e.name}</a></td>
 					<td>${fmt(e.encounter_date)}</td><td>Dr. ${esc(e.doctor_name || "")}</td>
 					<td>${esc(e.chief_complaint || "")}</td></tr>`
 				),
@@ -48,7 +48,7 @@ clinic_flow.show_patient_history = function (patient) {
 			${section(
 				__("Lab Tests"),
 				h.lab_tests.map(
-					(l) => `<tr><td><a href="/desk/lab-test/${l.name}">${l.name}</a></td><td>${esc(l.template)}</td>
+					(l) => `<tr><td><a href="/app/lab-test/${l.name}">${l.name}</a></td><td>${esc(l.template)}</td>
 					<td>${esc(l.status)}</td><td>${l.has_abnormal_result ? `<span class="indicator-pill red">${__("Abnormal")}</span>` : ""}</td></tr>`
 				),
 				__("No lab tests.")

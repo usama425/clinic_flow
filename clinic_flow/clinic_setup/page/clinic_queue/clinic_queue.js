@@ -97,7 +97,7 @@ class ClinicQueue {
 				<button class="btn btn-xs btn-default" data-action="vitals" data-name="${a.name}" data-patient="${a.patient}">${__("Vitals")}</button>`,
 			"In Consultation": `<button class="btn btn-xs btn-primary" data-action="start_consultation" data-name="${a.name}">${__("Open")}</button>`,
 			Completed: a.clinic_invoice
-				? `<a class="btn btn-xs btn-default" href="/desk/clinic-invoice/${a.clinic_invoice}">${__("Invoice")}</a>`
+				? `<a class="btn btn-xs btn-default" href="/app/clinic-invoice/${a.clinic_invoice}">${__("Invoice")}</a>`
 				: "",
 		}[a.status] || "";
 
@@ -108,7 +108,7 @@ class ClinicQueue {
 					${a.appointment_type !== "New" ? `<span class="cf-tag">${__(a.appointment_type)}</span>` : ""}
 					${a.source === "Portal" ? `<span class="cf-tag">${__("Online")}</span>` : ""}
 				</div>
-				<a class="cf-patient" href="/desk/patient-appointment/${a.name}">${esc(a.patient_name)}</a>
+				<a class="cf-patient" href="/app/patient-appointment/${a.name}">${esc(a.patient_name)}</a>
 				<div class="text-muted small">Dr. ${esc(a.doctor_name || "")}${a.notes ? ` · ${esc(a.notes)}` : ""}</div>
 				<div class="cf-actions">${actions}</div>
 			</article>`;

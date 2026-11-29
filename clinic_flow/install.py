@@ -32,7 +32,7 @@ def after_install():
 	create_departments()
 	setup_default_settings()
 	frappe.db.commit()
-	print(_("ClinicFlow installed. Open /desk/clinicflow to get started."))
+	print(_("ClinicFlow installed. Open /app/clinicflow to get started."))
 
 
 def before_tests():

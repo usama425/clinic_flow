@@ -149,7 +149,7 @@ You need a working [Frappe bench](https://frappeframework.com/docs/user/en/insta
 cd ~/frappe-bench
 
 # get the app (the branch must match your Frappe version)
-bench get-app https://github.com/usama425/clinic_flow --branch version-16
+bench get-app https://github.com/usama425/clinic_flow --branch version-15
 
 # install on a site
 bench --site clinic.localhost install-app clinic_flow
@@ -164,12 +164,12 @@ Installing the app creates the clinic roles, 8 default departments and sensible 
 
 ## Getting started
 
-1. **Clinic Settings** (`/desk/clinic-settings`): set the clinic name, address, phone, currency and booking rules.
+1. **Clinic Settings** (`/app/clinic-settings`): set the clinic name, address, phone, currency and booking rules.
 2. **Doctors**: add a doctor with fees and a follow-up policy. Link their **User** so they get the Doctor role and their own queue.
 3. **Doctor Schedule**: use **Add Weekday Template** to create, for example, Mon–Fri 09:00–13:00 with 15-minute slots. **Preview Slots** shows what patients will see.
 4. **Masters**: add Lab Test Templates and Medications, then post a **Receipt** Stock Entry to load opening stock.
 5. **Book**: create a Patient, then **Book Appointment** → **Find Available Slot**.
-6. **Run the day** from **Clinic Queue** (`/desk/clinic-queue`): Check In → Vitals → Start → submit the consultation → Dispense → Record Payment.
+6. **Run the day** from **Clinic Queue** (`/app/clinic-queue`): Check In → Vitals → Start → submit the consultation → Dispense → Record Payment.
 
 ## Roles and permissions
 

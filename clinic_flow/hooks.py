@@ -14,7 +14,7 @@ add_to_apps_screen = [
 		"name": "clinic_flow",
 		"logo": "/assets/clinic_flow/images/clinicflow-logo.svg",
 		"title": "ClinicFlow",
-		"route": "/desk/clinicflow",
+		"route": "/app/clinicflow",
 		"has_permission": "clinic_flow.utils.permissions.has_app_permission",
 	}
 ]
