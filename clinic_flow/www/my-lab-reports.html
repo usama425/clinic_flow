@@ -1,0 +1,36 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ _("My Lab Reports") }}{% endblock %}
+
+{% block page_content %}
+<div class="cf-portal">
+	<h1 class="cf-portal-title">{{ _("My Lab Reports") }}</h1>
+	{% if not patient %}
+		<div class="alert alert-warning">{{ _("Your login is not linked to a patient record yet. Please contact the clinic.") }}</div>
+	{% elif not reports %}
+		<p class="text-muted">{{ _("You have no lab tests yet.") }}</p>
+	{% else %}
+	<table class="table cf-table">
+		<thead><tr><th>{{ _("Test") }}</th><th>{{ _("Ordered") }}</th><th>{{ _("Status") }}</th><th></th></tr></thead>
+		<tbody>
+		{% for r in reports %}
+		<tr>
+			<td><b>{{ r.template }}</b><br><span class="text-muted">{{ r.name }}</span></td>
+			<td>{{ frappe.format(r.creation, {"fieldtype": "Date"}) }}</td>
+			<td>
+				<span class="cf-status cf-status-{{ r.status | replace(' ', '-') | lower }}">{{ _(r.status) }}</span>
+				{% if r.docstatus == 1 and r.has_abnormal_result %}<span class="cf-status cf-status-cancelled">{{ _("Needs attention") }}</span>{% endif %}
+			</td>
+			<td class="text-right">
+				{% if r.docstatus == 1 %}
+				<a class="btn btn-xs btn-default" target="_blank" rel="noopener"
+					href="/printview?doctype=Lab%20Test&name={{ r.name }}&format=ClinicFlow%20Lab%20Report">{{ _("View Report") }}</a>
+				{% else %}<span class="text-muted">{{ _("Results pending") }}</span>{% endif %}
+			</td>
+		</tr>
+		{% endfor %}
+		</tbody>
+	</table>
+	{% endif %}
+</div>
+{% endblock %}

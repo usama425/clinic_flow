@@ -1,0 +1,70 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ _("My Appointments") }}{% endblock %}
+
+{% macro appt_row(a) %}
+<tr>
+	<td>{{ frappe.format(a.appointment_date, {"fieldtype": "Date"}) }}<br>
+		<span class="text-muted">{{ format_time_12h(a.appointment_time) }}</span></td>
+	<td>Dr. {{ a.doctor_name }}<br><span class="text-muted">{{ a.department or "" }}</span></td>
+	<td><span class="cf-status cf-status-{{ a.status | replace(' ', '-') | lower }}">{{ _(a.status) }}</span></td>
+	<td class="text-right">
+		{% if a.can_cancel %}
+		<button class="btn btn-xs btn-default cf-cancel" data-name="{{ a.name }}">{{ _("Cancel") }}</button>
+		{% endif %}
+	</td>
+</tr>
+{% endmacro %}
+
+{% block page_content %}
+<div class="cf-portal">
+	<div class="cf-portal-head">
+		<h1 class="cf-portal-title">{{ _("My Appointments") }}</h1>
+		<a class="btn btn-primary" href="/book-appointment">{{ _("Book New") }}</a>
+	</div>
+
+	{% if not patient %}
+		<div class="alert alert-warning">{{ _("Your login is not linked to a patient record yet. Please contact the clinic.") }}</div>
+	{% else %}
+	<h3>{{ _("Upcoming") }}</h3>
+	{% if upcoming %}
+	<table class="table cf-table"><tbody>{% for a in upcoming %}{{ appt_row(a) }}{% endfor %}</tbody></table>
+	{% else %}<p class="text-muted">{{ _("No upcoming appointments.") }}</p>{% endif %}
+
+	<h3>{{ _("History") }}</h3>
+	{% if past %}
+	<table class="table cf-table"><tbody>{% for a in past %}{{ appt_row(a) }}{% endfor %}</tbody></table>
+	{% else %}<p class="text-muted">{{ _("No past visits.") }}</p>{% endif %}
+
+	<h3>{{ _("Prescriptions") }}</h3>
+	{% if prescriptions %}
+	<ul class="cf-list">
+		{% for p in prescriptions %}
+		<li><a href="/printview?doctype=Prescription&name={{ p.name }}&format=ClinicFlow%20Prescription" target="_blank" rel="noopener">{{ p.name }}</a>
+			· Dr. {{ p.doctor_name }} · {{ frappe.format(p.prescription_date, {"fieldtype": "Date"}) }}</li>
+		{% endfor %}
+	</ul>
+	{% else %}<p class="text-muted">{{ _("No prescriptions yet.") }}</p>{% endif %}
+	{% endif %}
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+frappe.ready(() => {
+	$(".cf-cancel").on("click", function () {
+		const name = $(this).data("name");
+		frappe.prompt(
+			{ fieldname: "reason", fieldtype: "Small Text", label: __("Reason (optional)") },
+			(v) => frappe.call({
+				method: "clinic_flow.api.cancel_my_appointment",
+				args: { appointment: name, reason: v.reason },
+				callback: () => window.location.reload(),
+			}),
+			__("Cancel Appointment"),
+			__("Cancel Appointment")
+		);
+	});
+});
+</script>
+{% endblock %}

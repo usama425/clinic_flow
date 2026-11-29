@@ -1,0 +1,92 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-01 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "medication",
+  "medication_name",
+  "dosage",
+  "frequency",
+  "duration_days",
+  "qty",
+  "dispensed_qty",
+  "instructions"
+ ],
+ "fields": [
+  {
+   "fieldname": "medication",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Medication",
+   "options": "Medication",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "medication.medication_name",
+   "fieldname": "medication_name",
+   "fieldtype": "Data",
+   "label": "Medication Name",
+   "read_only": 1
+  },
+  {
+   "description": "e.g. 1 tablet, 5 ml",
+   "fieldname": "dosage",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Dosage"
+  },
+  {
+   "default": "BD (Twice daily)",
+   "fieldname": "frequency",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Frequency",
+   "options": "OD (Once daily)\nBD (Twice daily)\nTDS (Three times daily)\nQID (Four times daily)\nHS (At bedtime)\nSOS (When needed)\nWeekly",
+   "reqd": 1
+  },
+  {
+   "default": "5",
+   "fieldname": "duration_days",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Days",
+   "reqd": 1
+  },
+  {
+   "description": "Calculated from frequency and days. You can change it.",
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Qty"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "dispensed_qty",
+   "fieldtype": "Float",
+   "label": "Dispensed Qty",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "description": "e.g. After meals",
+   "fieldname": "instructions",
+   "fieldtype": "Data",
+   "label": "Instructions"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-01 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Patient Care",
+ "name": "Prescription Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

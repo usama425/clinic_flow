@@ -1,0 +1,140 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ _("Book an Appointment") }}{% endblock %}
+
+{% block page_content %}
+<div class="cf-portal">
+	<h1 class="cf-portal-title">{{ _("Book an Appointment") }}</h1>
+	<p class="text-muted">{{ clinic.clinic_name }}{% if clinic.clinic_phone %} · {{ clinic.clinic_phone }}{% endif %}</p>
+
+	{% if not booking_enabled %}
+		<div class="alert alert-warning">{{ _("Online booking is turned off. Please call the clinic to book.") }}</div>
+	{% elif not patient %}
+		<div class="alert alert-warning">{{ _("Your login is not linked to a patient record yet. Please ask the reception desk to link it.") }}</div>
+	{% else %}
+	<ol class="cf-steps">
+		<li class="cf-step" id="step-doctor">
+			<h3>{{ _("1. Choose a doctor") }}</h3>
+			<div class="cf-filter">
+				<label for="cf-dept">{{ _("Department") }}</label>
+				<select id="cf-dept" class="form-control">
+					<option value="">{{ _("All departments") }}</option>
+					{% for d in departments %}<option value="{{ d }}">{{ d }}</option>{% endfor %}
+				</select>
+			</div>
+			<div class="cf-doctor-grid">
+				{% for d in doctors %}
+				<button type="button" class="cf-doctor" data-doctor="{{ d.name }}" data-dept="{{ d.department }}">
+					<span class="cf-avatar">{{ d.doctor_name[0] }}</span>
+					<span class="cf-doctor-name">Dr. {{ d.doctor_name }}</span>
+					<span class="cf-doctor-meta">{{ d.department }}{% if d.qualification %} · {{ d.qualification }}{% endif %}</span>
+					{% if d.consultation_fee %}<span class="cf-doctor-fee">{{ frappe.format(d.consultation_fee, {"fieldtype": "Currency", "options": clinic.currency}) }}</span>{% endif %}
+				</button>
+				{% endfor %}
+			</div>
+		</li>
+		<li class="cf-step" id="step-date">
+			<h3>{{ _("2. Pick a date and time") }}</h3>
+			<input type="date" id="cf-date" class="form-control" style="max-width: 220px">
+			<div id="cf-slots" class="cf-slot-grid" aria-live="polite">
+				<p class="text-muted">{{ _("Choose a doctor first.") }}</p>
+			</div>
+		</li>
+		<li class="cf-step" id="step-confirm">
+			<h3>{{ _("3. Confirm") }}</h3>
+			<label for="cf-notes">{{ _("Reason for visit (optional)") }}</label>
+			<textarea id="cf-notes" class="form-control" rows="2" maxlength="500"></textarea>
+			<p id="cf-summary" class="cf-summary text-muted">{{ _("No slot selected yet.") }}</p>
+			<button type="button" id="cf-book" class="btn btn-primary" disabled>{{ _("Book Appointment") }}</button>
+		</li>
+	</ol>
+	{% endif %}
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+frappe.ready(() => {
+	const state = { doctor: null, doctorName: "", date: null, time: null, label: "" };
+	const today = "{{ today }}";
+	const $date = $("#cf-date").attr("min", today).val(today);
+	{% if max_date %}$date.attr("max", "{{ max_date }}");{% endif %}
+	state.date = today;
+
+	$("#cf-dept").on("change", function () {
+		const dept = $(this).val();
+		$(".cf-doctor").each(function () {
+			$(this).toggle(!dept || $(this).data("dept") === dept);
+		});
+	});
+
+	$(".cf-doctor").on("click", function () {
+		$(".cf-doctor").removeClass("is-selected");
+		$(this).addClass("is-selected");
+		state.doctor = $(this).data("doctor");
+		state.doctorName = $(this).find(".cf-doctor-name").text();
+		loadSlots();
+	});
+
+	$date.on("change", function () {
+		state.date = $(this).val();
+		loadSlots();
+	});
+
+	function loadSlots() {
+		state.time = null;
+		updateSummary();
+		if (!state.doctor || !state.date) return;
+		const $slots = $("#cf-slots").html(`<p class="text-muted">${__("Loading…")}</p>`);
+		frappe.call({
+			method: "clinic_flow.api.get_slots",
+			args: { doctor: state.doctor, date: state.date },
+			callback: ({ message: slots }) => {
+				const free = (slots || []).filter((s) => s.available);
+				if (!free.length) {
+					$slots.html(`<p class="text-muted">${__("No free slots on this date. Try another day.")}</p>`);
+					return;
+				}
+				$slots.html(free.map((s) =>
+					`<button type="button" class="cf-slot" data-time="${s.time}" data-label="${s.label}">${s.label}</button>`
+				).join(""));
+				$slots.find(".cf-slot").on("click", function () {
+					$slots.find(".cf-slot").removeClass("is-selected");
+					$(this).addClass("is-selected");
+					state.time = $(this).data("time");
+					state.label = $(this).data("label");
+					updateSummary();
+				});
+			},
+		});
+	}
+
+	function updateSummary() {
+		const ready = state.doctor && state.date && state.time;
+		$("#cf-book").prop("disabled", !ready);
+		$("#cf-summary").text(ready
+			? __("{0} on {1} at {2}", [state.doctorName, new Date(state.date + "T00:00:00").toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short", year: "numeric" }), state.label])
+			: __("No slot selected yet."));
+	}
+
+	$("#cf-book").on("click", function () {
+		const $btn = $(this).prop("disabled", true).text(__("Booking…"));
+		frappe.call({
+			method: "clinic_flow.api.book_appointment",
+			args: { doctor: state.doctor, date: state.date, time: state.time, notes: $("#cf-notes").val() },
+			callback: (r) => {
+				if (r.message) {
+					frappe.msgprint({
+						title: __("Appointment Booked"),
+						message: __("Your appointment {0} is confirmed. A confirmation email is on its way.", [r.message.name]),
+						indicator: "green",
+						primary_action: { label: __("View My Appointments"), action: () => (window.location.href = "/my-appointments") },
+					});
+				}
+			},
+			always: () => { $btn.text(__("Book Appointment")); loadSlots(); },
+		});
+	});
+});
+</script>
+{% endblock %}

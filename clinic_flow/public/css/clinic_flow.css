@@ -1,0 +1,46 @@
+/* ClinicFlow desk styles. Uses Frappe CSS variables so light and dark themes both work. */
+
+/* slot picker */
+.cf-slot-summary { color: var(--text-muted); margin-bottom: var(--padding-sm); font-size: var(--text-sm); }
+.cf-slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.cf-slot {
+	border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-color);
+	border-radius: var(--border-radius); padding: 6px 4px; font-size: var(--text-sm); font-weight: 500;
+	text-align: center; cursor: pointer; font-variant-numeric: tabular-nums;
+}
+.cf-slot:hover:not(.is-taken) { border-color: var(--primary, #2490ef); color: var(--primary, #2490ef); }
+.cf-slot.is-selected { background: var(--primary, #2490ef); border-color: var(--primary, #2490ef); color: var(--white, #fff); }
+.cf-slot.is-taken { background: var(--subtle-fg, #f8f8f8); color: var(--text-light); text-decoration: line-through; cursor: not-allowed; }
+.cf-empty { color: var(--text-muted); padding: var(--padding-md); text-align: center; font-size: var(--text-sm); }
+
+/* patient history dialog */
+.cf-allergy-banner {
+	background: var(--alert-bg-danger, #fff5f5); color: var(--alert-text-danger, #c92a2a);
+	border-radius: var(--border-radius); padding: 8px 12px; margin-bottom: 12px; font-weight: 600;
+}
+.cf-history-title { margin-top: var(--margin-md); font-weight: 600; }
+.cf-history-table td { font-size: var(--text-sm); }
+
+/* clinic queue page */
+.cf-queue { padding: var(--padding-md) 0; }
+.cf-queue-summary { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: var(--margin-md); }
+.cf-queue-stat {
+	display: flex; align-items: center; gap: 8px; background: var(--card-bg);
+	border: 1px solid var(--border-color); border-radius: var(--border-radius-md); padding: 8px 12px;
+}
+.cf-queue-stat b { font-size: var(--text-lg); font-variant-numeric: tabular-nums; }
+.cf-queue-board { display: grid; grid-template-columns: repeat(4, minmax(220px, 1fr)); gap: 12px; overflow-x: auto; }
+.cf-queue-col { background: var(--subtle-accent, #f3f3f3); border-radius: var(--border-radius-md); padding: 10px; min-height: 240px; }
+.cf-queue-col > header { display: flex; align-items: center; gap: 6px; font-weight: 600; margin-bottom: 10px; }
+.cf-count { margin-left: auto; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.cf-queue-card {
+	background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--border-radius);
+	padding: 10px; margin-bottom: 8px; box-shadow: var(--shadow-xs);
+}
+.cf-queue-card-top { display: flex; gap: 6px; align-items: center; margin-bottom: 4px; }
+.cf-time { font-weight: 600; font-variant-numeric: tabular-nums; }
+.cf-tag { font-size: var(--text-xs); background: var(--subtle-fg, #f8f8f8); border-radius: 999px; padding: 1px 8px; color: var(--text-muted); }
+.cf-patient { font-weight: 600; color: var(--text-color); display: block; }
+.cf-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+@media (max-width: 991px) { .cf-queue-board { grid-template-columns: repeat(2, minmax(220px, 1fr)); } }
+@media (max-width: 575px) { .cf-queue-board { grid-template-columns: 1fr; } }

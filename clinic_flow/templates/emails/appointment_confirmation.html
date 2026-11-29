@@ -1,0 +1,10 @@
+<p>{{ _("Dear {0},").format(doc.patient_name) }}</p>
+<p>{{ _("Your appointment is confirmed.") }}</p>
+<table cellpadding="6" style="border-collapse: collapse; border: 1px solid #e5e9f0">
+	<tr><td style="color:#64748b">{{ _("Doctor") }}</td><td><b>Dr. {{ doc.doctor_name }}</b> ({{ doc.department or "" }})</td></tr>
+	<tr><td style="color:#64748b">{{ _("Date") }}</td><td><b>{{ frappe.format(doc.appointment_date, {"fieldtype": "Date"}) }}</b></td></tr>
+	<tr><td style="color:#64748b">{{ _("Time") }}</td><td><b>{{ time }}</b></td></tr>
+	<tr><td style="color:#64748b">{{ _("Reference") }}</td><td>{{ doc.name }}</td></tr>
+</table>
+<p>{{ _("Please arrive 10 minutes early.") }}{% if clinic.clinic_phone %} {{ _("To reschedule, call {0}.").format(clinic.clinic_phone) }}{% endif %}</p>
+<p>{{ clinic.clinic_name }}</p>

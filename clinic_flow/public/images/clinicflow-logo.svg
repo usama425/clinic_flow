@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ClinicFlow">
+  <rect width="64" height="64" rx="14" fill="#1F5FD1"/>
+  <path d="M26 14h12v12h12v12H38v12H26V38H14V26h12z" fill="#fff"/>
+  <path d="M10 44c8 0 10-6 16-6s8 8 14 8 8-4 14-4" fill="none" stroke="#7FB2FF" stroke-width="3" stroke-linecap="round"/>
+</svg>

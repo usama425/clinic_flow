@@ -1,0 +1,384 @@
+{
+ "charts": [
+  {
+   "chart_name": "Appointments Trend",
+   "label": "Appointments Trend"
+  },
+  {
+   "chart_name": "Monthly Revenue",
+   "label": "Monthly Revenue"
+  },
+  {
+   "chart_name": "Appointments by Status",
+   "label": "Appointments by Status"
+  },
+  {
+   "chart_name": "Appointments by Department",
+   "label": "Appointments by Department"
+  }
+ ],
+ "content": "[{\"id\": \"cf00000000\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Today at the Clinic</b></span>\", \"col\": 12}}, {\"id\": \"cf00000001\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Today's Appointments\", \"col\": 4}}, {\"id\": \"cf00000002\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Waiting Patients\", \"col\": 4}}, {\"id\": \"cf00000003\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Pending Lab Tests\", \"col\": 4}}, {\"id\": \"cf00000004\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"New Patients This Month\", \"col\": 4}}, {\"id\": \"cf00000005\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Revenue This Month\", \"col\": 4}}, {\"id\": \"cf00000006\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Outstanding Amount\", \"col\": 4}}, {\"id\": \"cf00000007\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Quick Access</b></span>\", \"col\": 12}}, {\"id\": \"cf00000008\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Clinic Queue\", \"col\": 4}}, {\"id\": \"cf00000009\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Patient Appointment\", \"col\": 4}}, {\"id\": \"cf00000010\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Patient\", \"col\": 4}}, {\"id\": \"cf00000011\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Patient Encounter\", \"col\": 4}}, {\"id\": \"cf00000012\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Lab Test\", \"col\": 4}}, {\"id\": \"cf00000013\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Clinic Invoice\", \"col\": 4}}, {\"id\": \"cf00000014\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Insights</b></span>\", \"col\": 12}}, {\"id\": \"cf00000015\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Appointments Trend\", \"col\": 6}}, {\"id\": \"cf00000016\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Monthly Revenue\", \"col\": 6}}, {\"id\": \"cf00000017\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Appointments by Status\", \"col\": 6}}, {\"id\": \"cf00000018\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Appointments by Department\", \"col\": 6}}, {\"id\": \"cf00000019\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Masters &amp; Reports</b></span>\", \"col\": 12}}, {\"id\": \"cf00000020\", \"type\": \"card\", \"data\": {\"card_name\": \"Patients\", \"col\": 4}}, {\"id\": \"cf00000021\", \"type\": \"card\", \"data\": {\"card_name\": \"Clinical\", \"col\": 4}}, {\"id\": \"cf00000022\", \"type\": \"card\", \"data\": {\"card_name\": \"Pharmacy\", \"col\": 4}}, {\"id\": \"cf00000023\", \"type\": \"card\", \"data\": {\"card_name\": \"Billing\", \"col\": 4}}, {\"id\": \"cf00000024\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}, {\"id\": \"cf00000025\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}]",
+ "creation": "2026-11-01 10:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "healthcare",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "ClinicFlow",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Patients",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Patient",
+   "link_count": 0,
+   "link_to": "Patient",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Patient Appointment",
+   "link_count": 0,
+   "link_to": "Patient Appointment",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Vital Signs",
+   "link_count": 0,
+   "link_to": "Vital Signs",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Clinical",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Patient Encounter",
+   "link_count": 0,
+   "link_to": "Patient Encounter",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Prescription",
+   "link_count": 0,
+   "link_to": "Prescription",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Lab Test",
+   "link_count": 0,
+   "link_to": "Lab Test",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Pharmacy",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Medication",
+   "link_count": 0,
+   "link_to": "Medication",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Pharmacy Stock Entry",
+   "link_count": 0,
+   "link_to": "Pharmacy Stock Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Billing",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Clinic Invoice",
+   "link_count": 0,
+   "link_to": "Clinic Invoice",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Clinic Payment",
+   "link_count": 0,
+   "link_to": "Clinic Payment",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Setup",
+   "link_count": 6,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Doctor",
+   "link_count": 0,
+   "link_to": "Doctor",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Doctor Schedule",
+   "link_count": 0,
+   "link_to": "Doctor Schedule",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Doctor Leave",
+   "link_count": 0,
+   "link_to": "Doctor Leave",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Medical Department",
+   "link_count": 0,
+   "link_to": "Medical Department",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Lab Test Template",
+   "link_count": 0,
+   "link_to": "Lab Test Template",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Clinic Settings",
+   "link_count": 0,
+   "link_to": "Clinic Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Doctor Utilisation",
+   "link_count": 0,
+   "link_to": "Doctor Utilisation",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Clinic Revenue",
+   "link_count": 0,
+   "link_to": "Clinic Revenue",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Low Stock Medications",
+   "link_count": 0,
+   "link_to": "Low Stock Medications",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-11-01 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Clinic Setup",
+ "name": "ClinicFlow",
+ "number_cards": [
+  {
+   "label": "Today's Appointments",
+   "number_card_name": "Today's Appointments"
+  },
+  {
+   "label": "Waiting Patients",
+   "number_card_name": "Waiting Patients"
+  },
+  {
+   "label": "Pending Lab Tests",
+   "number_card_name": "Pending Lab Tests"
+  },
+  {
+   "label": "New Patients This Month",
+   "number_card_name": "New Patients This Month"
+  },
+  {
+   "label": "Revenue This Month",
+   "number_card_name": "Revenue This Month"
+  },
+  {
+   "label": "Outstanding Amount",
+   "number_card_name": "Outstanding Amount"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Clinic Manager"
+  },
+  {
+   "role": "Doctor"
+  },
+  {
+   "role": "Receptionist"
+  },
+  {
+   "role": "Lab Technician"
+  },
+  {
+   "role": "Pharmacist"
+  }
+ ],
+ "sequence_id": 10.0,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Clinic Queue",
+   "link_to": "clinic-queue",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "Patient Appointment",
+   "link_to": "Patient Appointment",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "Patient",
+   "link_to": "Patient",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "Patient Encounter",
+   "link_to": "Patient Encounter",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "label": "Lab Test",
+   "link_to": "Lab Test",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "",
+   "label": "Clinic Invoice",
+   "link_to": "Clinic Invoice",
+   "stats_filter": "",
+   "type": "DocType"
+  }
+ ],
+ "title": "ClinicFlow"
+}

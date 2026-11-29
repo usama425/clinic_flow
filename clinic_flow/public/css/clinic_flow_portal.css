@@ -1,0 +1,37 @@
+/* ClinicFlow patient portal */
+.cf-portal { max-width: 920px; }
+.cf-portal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cf-portal-title { font-size: 1.75rem; font-weight: 700; margin-bottom: 4px; }
+.cf-steps { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 28px; }
+.cf-step h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 12px; }
+.cf-filter { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; max-width: 360px; }
+.cf-filter label { margin: 0; white-space: nowrap; }
+.cf-doctor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+.cf-doctor {
+	display: grid; grid-template-columns: 44px 1fr; grid-template-rows: auto auto auto; column-gap: 10px;
+	text-align: left; background: var(--card-bg, #fff); border: 1px solid var(--border-color, #dfe3e8);
+	border-radius: 10px; padding: 12px; cursor: pointer;
+}
+.cf-doctor:hover, .cf-doctor:focus-visible { border-color: var(--primary, #2490ef); outline: none; }
+.cf-doctor.is-selected { border-color: var(--primary, #2490ef); box-shadow: 0 0 0 2px var(--primary, #2490ef) inset; }
+.cf-avatar {
+	grid-row: 1 / span 3; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+	background: var(--subtle-accent, #eef3fc); color: var(--primary, #2490ef); font-weight: 700; font-size: 1.1rem;
+}
+.cf-doctor-name { font-weight: 600; }
+.cf-doctor-meta { color: var(--text-muted, #6c7680); font-size: .85rem; }
+.cf-doctor-fee { font-size: .85rem; font-weight: 600; margin-top: 2px; }
+.cf-slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin-top: 12px; }
+.cf-slot {
+	border: 1px solid var(--border-color, #dfe3e8); background: var(--card-bg, #fff); border-radius: 8px;
+	padding: 8px 4px; font-weight: 500; cursor: pointer; font-variant-numeric: tabular-nums;
+}
+.cf-slot:hover, .cf-slot:focus-visible { border-color: var(--primary, #2490ef); outline: none; }
+.cf-slot.is-selected { background: var(--primary, #2490ef); border-color: var(--primary, #2490ef); color: #fff; }
+.cf-summary { margin: 12px 0; font-weight: 500; }
+.cf-table td { vertical-align: middle; }
+.cf-status { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: .8rem; font-weight: 600; background: #eef3fc; color: #1f5fd1; }
+.cf-status-completed { background: #ebfbee; color: #2b8a3e; }
+.cf-status-cancelled, .cf-status-no-show { background: #fff5f5; color: #c92a2a; }
+.cf-status-checked-in, .cf-status-sample-collected { background: #fff4e6; color: #d9480f; }
+.cf-list { padding-left: 18px; }

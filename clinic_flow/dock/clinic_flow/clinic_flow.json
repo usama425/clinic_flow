@@ -1,0 +1,47 @@
+{
+ "app": "clinic_flow",
+ "creation": "2026-11-29 12:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "house",
+   "link_to": "Clinic Setup",
+   "link_type": "Sidebar",
+   "title": "Home"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "heart-pulse",
+   "link_to": "Patient Care",
+   "link_type": "Sidebar",
+   "title": "Patient Care"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "pill",
+   "link_to": "Pharmacy",
+   "link_type": "Sidebar",
+   "title": "Pharmacy"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "receipt",
+   "link_to": "Clinic Billing",
+   "link_type": "Sidebar",
+   "title": "Billing"
+  }
+ ],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "clinic_flow",
+ "owner": "Administrator",
+ "standard": 1,
+ "user": ""
+}

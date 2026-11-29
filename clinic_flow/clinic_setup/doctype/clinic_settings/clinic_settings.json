@@ -1,0 +1,230 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-11-01 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "clinic_name",
+  "clinic_phone",
+  "clinic_email",
+  "column_break_2",
+  "clinic_logo",
+  "clinic_address",
+  "section_break_3",
+  "default_slot_duration",
+  "max_advance_booking_days",
+  "cancellation_window_hours",
+  "column_break_4",
+  "allow_portal_booking",
+  "auto_mark_no_show",
+  "auto_create_invoice",
+  "section_break_5",
+  "send_appointment_reminders",
+  "reminder_hours_before",
+  "column_break_6",
+  "send_sms_reminders",
+  "section_break_7",
+  "currency",
+  "default_consultation_fee",
+  "column_break_8",
+  "sync_to_erpnext",
+  "erpnext_company",
+  "erpnext_income_item"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Clinic Details"
+  },
+  {
+   "fieldname": "clinic_name",
+   "fieldtype": "Data",
+   "label": "Clinic Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "clinic_phone",
+   "fieldtype": "Data",
+   "label": "Phone",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "clinic_email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "clinic_logo",
+   "fieldtype": "Attach Image",
+   "label": "Logo"
+  },
+  {
+   "fieldname": "clinic_address",
+   "fieldtype": "Small Text",
+   "label": "Address"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Appointments"
+  },
+  {
+   "default": "15",
+   "fieldname": "default_slot_duration",
+   "fieldtype": "Int",
+   "label": "Default Slot Duration (Minutes)",
+   "reqd": 1
+  },
+  {
+   "default": "30",
+   "fieldname": "max_advance_booking_days",
+   "fieldtype": "Int",
+   "label": "Max Advance Booking (Days)"
+  },
+  {
+   "default": "4",
+   "description": "Patients cannot cancel from the portal within this many hours of the appointment.",
+   "fieldname": "cancellation_window_hours",
+   "fieldtype": "Int",
+   "label": "Portal Cancellation Window (Hours)"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_portal_booking",
+   "fieldtype": "Check",
+   "label": "Allow Patients to Book from Portal"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_mark_no_show",
+   "fieldtype": "Check",
+   "label": "Auto Mark No-Show for Past Appointments"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_create_invoice",
+   "fieldtype": "Check",
+   "label": "Create Invoice on Check-In"
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Reminders"
+  },
+  {
+   "default": "1",
+   "fieldname": "send_appointment_reminders",
+   "fieldtype": "Check",
+   "label": "Send Appointment Reminders"
+  },
+  {
+   "default": "24",
+   "depends_on": "send_appointment_reminders",
+   "fieldname": "reminder_hours_before",
+   "fieldtype": "Int",
+   "label": "Remind (Hours Before)"
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "send_appointment_reminders",
+   "description": "Uses the SMS Settings configured in Frappe.",
+   "fieldname": "send_sms_reminders",
+   "fieldtype": "Check",
+   "label": "Also Send SMS"
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Billing"
+  },
+  {
+   "default": "PKR",
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "default_consultation_fee",
+   "fieldtype": "Currency",
+   "label": "Default Consultation Fee",
+   "options": "currency"
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Only works when ERPNext is installed on this site.",
+   "fieldname": "sync_to_erpnext",
+   "fieldtype": "Check",
+   "label": "Create ERPNext Sales Invoice on Submit"
+  },
+  {
+   "depends_on": "sync_to_erpnext",
+   "fieldname": "erpnext_company",
+   "fieldtype": "Data",
+   "label": "ERPNext Company"
+  },
+  {
+   "depends_on": "sync_to_erpnext",
+   "fieldname": "erpnext_income_item",
+   "fieldtype": "Data",
+   "label": "ERPNext Item Code for Clinic Income"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-01 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Clinic Setup",
+ "name": "Clinic Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Clinic Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

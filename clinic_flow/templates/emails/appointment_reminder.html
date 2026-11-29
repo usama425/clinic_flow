@@ -1,0 +1,5 @@
+<p>{{ _("Dear {0},").format(doc.patient_name) }}</p>
+<p>{{ _("This is a reminder of your appointment with Dr. {0} on {1} at {2}.").format(
+	doc.doctor_name, frappe.format(doc.appointment_date, {"fieldtype": "Date"}), time) }}</p>
+<p>{% if clinic.clinic_address %}{{ clinic.clinic_address }}<br>{% endif %}{{ clinic.clinic_phone or "" }}</p>
+<p>{{ clinic.clinic_name }}</p>
