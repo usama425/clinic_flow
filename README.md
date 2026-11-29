@@ -149,7 +149,7 @@ You need a working [Frappe bench](https://frappeframework.com/docs/user/en/insta
 cd ~/frappe-bench
 
 # get the app (the branch must match your Frappe version)
-bench get-app https://github.com/usama425/clinic_flow --branch version-15
+bench get-app https://github.com/usama425/clinic_flow --branch version-14
 
 # install on a site
 bench --site clinic.localhost install-app clinic_flow
