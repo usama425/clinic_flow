@@ -76,7 +76,6 @@ def create_sales_invoice(clinic_invoice) -> str | None:
 		si.flags.ignore_permissions = True
 		si.insert()
 		si.submit()
-		return si.name
 	except Exception:
 		frappe.log_error(title=f"ClinicFlow: ERPNext sync failed for {clinic_invoice.name}")
 		frappe.msgprint(
@@ -85,6 +84,8 @@ def create_sales_invoice(clinic_invoice) -> str | None:
 			alert=True,
 		)
 		return None
+	else:
+		return si.name
 
 
 def cancel_sales_invoice(sales_invoice: str | None) -> None:
